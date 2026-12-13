@@ -1,0 +1,22 @@
+[
+    {
+        "time": "2026-12-13T11:45:20.622381",
+        "results": [
+            {
+                "name": "Disk Space",
+                "status": "OK",
+                "detail": "Free space: 97.04%"
+            },
+            {
+                "name": "Folder Size",
+                "status": "OK",
+                "detail": "Folder size: 0.01 MB"
+            },
+            {
+                "name": "Large File",
+                "status": "OK",
+                "detail": "Largest file: 0.00 MB"
+            }
+        ]
+    }
+]
