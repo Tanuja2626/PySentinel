@@ -1,6 +1,8 @@
 
 import os
 import shutil
+import requests
+import time
 
 
 # 1. Base Class
@@ -132,4 +134,58 @@ class LargeFileCheck(Check):
             "name": self.name,
             "status": status,
             "detail": f"Largest file: {size_mb:.2f} MB"
+        }
+# 5. Website Uptime Check
+class WebsiteCheck(Check):
+
+    def __init__(self, url, timeout=5):
+        super().__init__("Website")
+        self.url = url
+        self.timeout = timeout
+
+    def run(self):
+        start = time.perf_counter()
+
+        try:
+            response = requests.get(
+                self.url,
+                timeout=self.timeout
+            )
+
+            response_ms = (time.perf_counter() - start) * 1000
+
+            if 200 <= response.status_code < 300:
+                status = "OK"
+                detail = "Website is reachable"
+            else:
+                status = "FAIL"
+                detail = f"HTTP error: {response.status_code}"
+
+            return {
+                "name": self.name,
+                "url": self.url,
+                "status": status,
+                "status_code": response.status_code,
+                "response_ms": round(response_ms, 2),
+                "detail": detail
+            }
+
+        except requests.exceptions.Timeout:
+            detail = "Request timed out"
+
+        except requests.exceptions.ConnectionError:
+            detail = "Connection failed"
+
+        except requests.exceptions.RequestException as error:
+            detail = f"Request error: {error}"
+
+        return {
+            "name": self.name,
+            "url": self.url,
+            "status": "FAIL",
+            "status_code": "",
+            "response_ms": round(
+                (time.perf_counter() - start) * 1000, 2
+            ),
+            "detail": detail
         }
