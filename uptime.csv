@@ -1,0 +1,7 @@
+time,url,status_code,response_ms,status
+2026-12-18T13:49:05.570715,https://www.google.com,200,1072.47,OK
+2026-12-18T13:49:05.570873,https://www.github.com,200,1277.71,OK
+2026-12-18T13:49:05.570958,https://www.wikipedia.org,403,768.68,FAIL
+2026-12-18T13:49:05.571033,https://www.python.org,200,423.67,OK
+2026-12-18T13:49:05.571100,https://www.microsoft.com,200,728.76,OK
+2026-12-18T13:49:05.571164,https://this-domain-should-not-exist.invalid,,285.12,FAIL
