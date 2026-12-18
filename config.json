@@ -1,9 +1,21 @@
 
+
 {
     "min_free_percent": 10,
     "max_folder_mb": 5000,
     "large_file_mb": 500,
+
     "watch_folders": [
         "D:\\PySentinel"
+    ],
+
+    "sites": [
+        "https://www.google.com",
+        "https://www.github.com",
+        "https://www.wikipedia.org",
+        "https://www.python.org",
+        "https://www.microsoft.com",
+        "https://this-domain-should-not-exist.invalid"
     ]
 }
+
